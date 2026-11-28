@@ -44,6 +44,18 @@ export interface PlanResult {
   focusAreas: string[];
 }
 
+export function buildWhatsAppMessage(result: PlanResult): string {
+  let msg = `Hola, hice el cuestionario de Charla Casual y mi resultado fue "${result.archetype}"`;
+  if (result.mainBlocker) {
+    msg += `. Lo que más me frena es ${result.mainBlocker}`;
+  }
+  if (result.focusAreas[0]) {
+    msg += `. Me gustaría trabajar en: ${result.focusAreas[0].toLowerCase()}`;
+  }
+  msg += ". Quiero mi plan completo.";
+  return msg;
+}
+
 export function buildResult(answers: Answers): PlanResult {
   const comfort = answers.comodidad?.[0] ?? "neutral";
   const blockers = answers.bloqueos ?? [];

@@ -1,5 +1,5 @@
-import { WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "../config";
-import type { PlanResult } from "../lib/result";
+import { WHATSAPP_NUMBER } from "../config";
+import { buildWhatsAppMessage, type PlanResult } from "../lib/result";
 
 interface ResultProps {
   result: PlanResult;
@@ -7,7 +7,7 @@ interface ResultProps {
 
 export default function Result({ result }: ResultProps) {
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    WHATSAPP_MESSAGE,
+    buildWhatsAppMessage(result),
   )}`;
 
   return (
